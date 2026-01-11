@@ -8,13 +8,10 @@ use Illuminate\Http\Request;
 
 class ProductController extends Controller
 {
-    // LIST semua produk (staff)
     public function index()
     {
         return Product::latest()->get();
     }
-
-    // CREATE produk (staff)
     public function store(Request $request)
 {
     $validated = $request->validate([
@@ -30,9 +27,6 @@ class ProductController extends Controller
         'data'    => $product
     ], 201);
 }
-
-
-    // UPDATE produk (staff)
     public function update(Request $request, $id)
 {
     $product = Product::find($id);
@@ -56,9 +50,6 @@ class ProductController extends Controller
         'data'    => $product
     ]);
 }
-
-
-    // DELETE produk (staff)
     public function destroy($id)
 {
     $product = Product::find($id);
